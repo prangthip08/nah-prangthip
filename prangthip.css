@@ -1,0 +1,153 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom, #76f5ec, #e7fffd);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;   /* กลางแนวนอน */
+  align-items: flex-end;     /* ติดล่าง */
+  position: relative;
+}
+
+/* Cat */
+.cat {
+  position: relative; /* ใช้ relative เพราะ container flex แล้ว */
+  width: 500px;
+  height: 350px;
+  background-color: #99aaff;
+  border-radius: 50% 50%;
+}
+
+/* Ears */
+.ears {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 80px solid transparent;
+  border-right: 80px solid transparent;
+  border-bottom: 120px solid #99aaff;
+  top: -50px;
+}
+.left-ear { left: 4px; transform: rotate(-20deg); }
+.right-ear { right: 4px; transform: rotate(20deg); }
+.inner-ear {
+  position: absolute;
+  top: 15px;
+  left: -60px;
+  width: 0;
+  height: 0;
+  border-left: 55px solid transparent;
+  border-right: 65px solid transparent;
+  border-bottom: 100px solid pink;
+}
+
+/* Eyes */
+.eyes {
+  position: absolute;
+  top: 140px;
+  width: 100px;
+  height: 100px;
+  background-color: #b3b3b3;
+  border-radius: 50%;
+}
+.left-eye { left: 100px; }
+.right-eye { right: 100px; }
+
+.iris {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  width: 50px;
+  height: 50px;
+  background-color: #0044aa;
+  border-radius: 50%;
+}
+.pupil {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 30px;
+  height: 30px;
+  background-color: black;
+  border-radius: 50%;
+}
+.pupil::after {
+  content: "";
+  width: 15px;
+  height: 15px;
+  background-color: black;
+  border-radius: 50%;
+  position: absolute;
+  left: 7px;
+  top: 7px;
+}
+
+/* Nose */
+.nose {
+  position: absolute;
+  top: 260px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 70px;
+  background-color: #0044aa;
+  border-radius: 50%;
+}
+
+/* Bubble */
+.bubble {
+  position: absolute;
+  background-color: #a9cfff;
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite;
+  opacity: 0.8;
+}
+.small { width: 40px; height: 40px; top: 120px; right: 300px; }
+.medium { width: 60px; height: 60px; top: 60px; right: 200px; }
+.large { width: 200px; height: 120px; top: -30px; right: 10px; display: flex; align-items: center; justify-content: center; }
+
+.text {
+  font-size: 50px;
+  font-weight: bold;
+  color: black;
+  text-shadow: 5px 5px #ff99cc, -2px -2px #ff99cc;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .cat { transform: scale(0.9); transform-origin: bottom center; }
+  .bubble.small { width: 36px; height: 36px; }
+  .bubble.medium { width: 54px; height: 54px; }
+  .bubble.large { width: 180px; height: 108px; }
+  .bubble.large .text { font-size: 45px; }
+}
+
+@media (max-width: 768px) {
+  .cat { transform: scale(0.7); transform-origin: bottom center; }
+  .bubble.small { width: 28px; height: 28px; }
+  .bubble.medium { width: 42px; height: 42px; }
+  .bubble.large { width: 140px; height: 84px; }
+  .bubble.large .text { font-size: 35px; }
+}
+
+@media (max-width: 480px) {
+  .cat { transform: scale(0.5); transform-origin: bottom center; }
+  .bubble.small { width: 20px; height: 20px; }
+  .bubble.medium { width: 30px; height: 30px; }
+  .bubble.large { width: 100px; height: 60px; }
+  .bubble.large .text { font-size: 25px; }
+}

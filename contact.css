@@ -1,0 +1,113 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #76f5ec, #e7fffd); /* สีพื้นเดิม */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 600px;
+  background: #e6cfcf;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  text-align: center;
+  position: relative;
+}
+
+/* หัวข้อ */
+h1 {
+  font-size: 32px;
+  color: #ff66cc;
+  margin-bottom: 25px;
+}
+
+h1 span {
+  font-size: 36px;
+}
+
+/* แถวข้อมูลติดต่อ */
+.contact-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.contact-row img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  margin-right: 15px;
+  border-radius: 50%;
+}
+
+.contact-row p {
+  font-size: 18px;
+  color: #333;
+  text-align: left;
+}
+
+/* ปุ่มย้อนกลับ */
+.back-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  font-size: 16px;
+  background: #ff99cc; /* สีเดิม */
+  border: none;
+  border-radius: 30px;
+  color: rgb(252, 245, 245);
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: #ff66ff; /* hover สีเดิม */
+  transform: translateY(-3px);
+}
+
+/* รูปคน */
+.person {
+  margin-top: 25px;
+}
+
+.person img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  border-radius: 15px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  h1 { font-size: 28px; }
+  h1 span { font-size: 32px; }
+  .contact-row img { width: 40px; height: 40px; }
+  .contact-row p { font-size: 16px; }
+  .back-btn { font-size: 14px; padding: 10px 20px; }
+  .person img { max-width: 150px; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 24px; }
+  h1 span { font-size: 28px; }
+  .contact-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .contact-row img { margin: 0 0 8px 0; width: 35px; height: 35px; }
+  .contact-row p { font-size: 14px; text-align: center; }
+  .back-btn { font-size: 12px; padding: 8px 16px; }
+  .person img { max-width: 120px; }
+}
